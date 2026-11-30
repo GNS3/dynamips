@@ -3052,3 +3052,15 @@ Fixed packet capture on Mac OS X (echoed packets)
 * Fix CMAKE_REQUIRED_FLAGS handling in configure checks
 * Fix TLB exception
 * Support for ppc32
+
++--------------------+
+| Release:  v0.2.26  |
++--------------------+
+
+* feat: add a mips64->aarch64 dynamic recompiler
+* feat: add a ppc32->aarch64 dynamic recompiler
+* feat: add arm64 recompilers to stable
+* fix: CVE-2022-47012: uninitialized error buffer in `gen_eth_init`
+* fix: arm64 recompiler optimizations and fixes
+* fix: arm64 recompiler work
+
