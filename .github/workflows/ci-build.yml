@@ -18,11 +18,10 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-#    - name: Install dependencies with APT (libelf, libpcap)
-#      uses: awalsh128/cache-apt-pkgs-action@latest
-#      with:
-#        packages: libelf-dev libpcap0.8-dev
-#        version: linux-amd64
+    - name: Install dependencies with APT (libelf, libpcap)
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libelf-dev libpcap0.8-dev
 
     - name: Configure with CMake
       run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DDYNAMIPS_CODE=both -DBUILD_UDP_RECV=ON -DBUILD_UDP_SEND=ON -DCMAKE_INSTALL_PREFIX=${{github.workspace}}/build/install -DCPACK_PACKAGE_FILE_NAME=dynamips-package -DCPACK_GENERATOR=ZIP
@@ -69,11 +68,10 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-#    - name: Install dependencies with APT (libelf, libpcap)
-#      uses: awalsh128/cache-apt-pkgs-action@latest
-#      with:
-#        packages: libelf-dev libpcap0.8-dev
-#        version: linux-arm64
+    - name: Install dependencies with APT (libelf, libpcap)
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libelf-dev libpcap0.8-dev
 
     - name: Configure with CMake
       run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DDYNAMIPS_CODE=stable -DBUILD_UDP_RECV=ON -DBUILD_UDP_SEND=ON -DCMAKE_INSTALL_PREFIX=${{github.workspace}}/build/install -DCPACK_PACKAGE_FILE_NAME=dynamips-package -DCPACK_GENERATOR=ZIP
